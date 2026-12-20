@@ -5,7 +5,7 @@
 const TRIP = {
   rateCadPerKm: 0.15,
   usdPerCad: 1 / 1.4,
-  updated: '2026-12-19',
+  updated: '2026-12-20',
 
   // 天气取数点
   places: {
@@ -50,7 +50,7 @@ const TRIP = {
         { t: '17:00', type: 'sight', name: 'Wynn Las Vegas', zh: '永利酒店 · 入住', loc: [36.127,-115.166], lab: 'Wynn', wx: 'lv', q: 'Wynn Las Vegas',
           desc: '住客自助停车免费。餐饮额度必须挂房账才能抵扣。',
           photo: '大堂的花球和旋转木马花艺；Wynn 与 Encore 之间的红色长廊；从 Strip 对面拍酒店弧形外立面（日落后亮灯最好）。' },
-        { t: '19:00', type: 'meal', meal: '晚餐', name: 'SW Steakhouse', zh: '露台位 · 或 Casa Playa', status: 'fixed', q: 'SW Steakhouse Wynn Las Vegas',
+        { t: '19:00', type: 'meal', meal: '晚餐', name: 'SW Steakhouse', zh: '露台位 · 或 Casa Playa', status: 'pick', q: 'SW Steakhouse Wynn Las Vegas',
           desc: '订露台位，正对 Lake of Dreams（梦之湖）。可用餐饮额度（不抵税和小费）。备选 Casa Playa（墨西哥海岸菜）。',
           tips: '着装要求：不能穿牛仔裤、短裤、运动服。',
           photo: 'Lake of Dreams 的灯光秀约每半小时一场，露台位直接拍水幕和瀑布。' },
@@ -138,7 +138,7 @@ const TRIP = {
       date: '2026-12-25', hl: ['Grand Canyon 日出','Lower Antelope Canyon','Horseshoe Bend 日落'], dow: '周五', tag: '圣诞', tz: 'MT', wx: 'page', sun: 'gc',
       title: 'Grand Canyon → Page → Kanab', zh: '大峡谷 → 佩吉 → 卡纳布',
       km: 350, hours: '3.5 h',
-      stay: { name: 'Kanab Airbnb', town: 'Kanab（卡纳布）', q: 'Kanab, UT', status: '已订 · 第 1 晚' },
+      stay: { name: '住宿待定', town: 'Kanab（卡纳布）', q: 'Kanab, UT', status: '待订 · 第 1 晚' },
       notes: [
         '14:15 前必须到 Dixie\'s 报到。11:30 一定要离开 Desert View。',
         '午餐没有着落：Cameron Trading Post 今天关门。吃昨天买的干粮，或到 Page 吃 Denny\'s（24 小时）。',
@@ -167,7 +167,7 @@ const TRIP = {
         { t: '11:30', type: 'drive', name: '出发去 Page', desc: 'AZ-64 → Cameron → US-89 北，约 2 小时。路上吃干粮。' },
         { t: '14:15', type: 'task', name: 'Dixie\'s 报到', loc: [36.903,-111.413], q: 'Dixie\'s Lower Antelope Canyon Tours',
           desc: 'Indian Route 222, Page。提前 30 分钟报到。官网写每周 7 天营业，但圣诞当天是否出团仍需电话确认：928-640-1761。' },
-        { t: '14:45', type: 'sight', name: 'Lower Antelope Canyon', zh: '下羚羊谷 · 14:45–15:45', status: 'fixed', loc: [36.903,-111.413], lab: 'Antelope', la: 'r', wx: 'page', q: 'Dixie\'s Lower Antelope Canyon Tours',
+        { t: '14:45', type: 'sight', name: 'Lower Antelope Canyon', zh: '下羚羊谷 · 14:45–15:45', status: 'todo', loc: [36.903,-111.413], lab: 'Antelope', la: 'r', wx: 'page', q: 'Dixie\'s Lower Antelope Canyon Tours',
           desc: '徒步团 1 小时，要下几段陡铁梯。',
           photo: '镜头向上仰拍岩壁的流线；找明暗交界处，橙色和紫色对比最强；手机用广角，关闪光灯；导游会指经典机位。',
           tips: '冬季没有光柱，但人少、色彩偏冷紫。不能带包和三脚架。' },
@@ -175,10 +175,10 @@ const TRIP = {
           desc: '停车场走到崖边约 1.2 km、15 分钟。日落约 17:15。',
           photo: '超广角才能把整个河湾装进去；太阳在正对面落下，日落前拍星芒，日落后 10 分钟拍均匀的天光；往栏杆两侧走人更少。',
           tips: '栏杆以外没有防护。' },
-        { t: '18:00', type: 'meal', meal: '晚餐', name: 'Rainbow Room', zh: 'Lake Powell Resort · 圣诞自助', status: 'fixed', loc: [36.997,-111.488], lab: 'Lake Powell', la: 'r', q: 'Rainbow Room, Lake Powell Resort',
+        { t: '18:00', type: 'meal', meal: '晚餐', name: 'Rainbow Room', zh: 'Lake Powell Resort · 圣诞自助', status: 'pick', loc: [36.997,-111.488], lab: 'Lake Powell', la: 'r', q: 'Rainbow Room, Lake Powell Resort',
           desc: '圣诞自助 17:00–21:00，成人 $49 起。' },
         { t: '19:15', type: 'drive', name: '开去 Kanab', desc: 'US-89 西行约 120 km、1 h 15 min。' },
-        { t: '20:30', type: 'sight', name: 'Kanab', zh: '入住 Airbnb', loc: [37.047,-112.526], lab: 'Kanab', la: 'l', q: 'Kanab, UT' },
+        { t: '20:30', type: 'sight', name: 'Kanab', zh: '入住 · 住宿待定', loc: [37.047,-112.526], lab: 'Kanab', la: 'l', q: 'Kanab, UT' },
         { t: '22:30', type: 'sleep', name: '睡觉' },
       ],
     },
@@ -188,7 +188,7 @@ const TRIP = {
       date: '2026-12-26', hl: ['Bryce Canyon','Zion East','Coral Pink（可选）'], dow: '周六', tz: 'MT', wx: 'bryce', sun: 'bryce',
       title: 'Bryce Canyon + Zion East', zh: '布莱斯峡谷 + 锡安东段',
       km: 290, hours: '3 h 25 min',
-      stay: { name: 'Kanab Airbnb', town: 'Kanab（卡纳布）', q: 'Kanab, UT', status: '已订 · 第 2 晚' },
+      stay: { name: '住宿待定', town: 'Kanab（卡纳布）', q: 'Kanab, UT', status: '待订 · 第 2 晚' },
       notes: [
         '想看 Bryce 日出（约 07:45）就把全部时间提前 70 分钟：05:30 起床，06:20 出发。',
         'Bryce 步道结冰，走 Navajo Loop 要冰爪；不带就只拍观景台。',
