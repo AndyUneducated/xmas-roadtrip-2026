@@ -30,7 +30,7 @@ const TRIP = {
   days: [
     // ───────────────────────── 12/22
     {
-      date: '2026-12-22', dow: '周二', tz: 'PT', wx: 'lv', sun: 'lv',
+      date: '2026-12-22', hl: ['850 km 长途','Wynn 入住','SW Steakhouse'], dow: '周二', tz: 'PT', wx: 'lv', sun: 'lv',
       title: 'Bay Area → Las Vegas', zh: '湾区 → 拉斯维加斯',
       km: 850, hours: '8–8.5 h',
       stay: { name: 'Wynn Las Vegas', town: 'Las Vegas（拉斯维加斯）', q: 'Wynn Las Vegas', status: '已订 · 第 1 晚' },
@@ -62,7 +62,7 @@ const TRIP = {
 
     // ───────────────────────── 12/23
     {
-      date: '2026-12-23', dow: '周三', tz: 'PT', wx: 'lv', sun: 'lv',
+      date: '2026-12-23', hl: ['射击体验（可选）','The Strip 夜景','Mott 32 烤鸭'], dow: '周三', tz: 'PT', wx: 'lv', sun: 'lv',
       title: 'Las Vegas', zh: '拉斯维加斯全天',
       km: 0, hours: '不开长途',
       stay: { name: 'Wynn Las Vegas', town: 'Las Vegas（拉斯维加斯）', q: 'Wynn Las Vegas', status: '已订 · 第 2 晚' },
@@ -95,7 +95,7 @@ const TRIP = {
 
     // ───────────────────────── 12/24
     {
-      date: '2026-12-24', dow: '周四', tag: '平安夜', tz: 'MT', wx: 'gc', sun: 'gc',
+      date: '2026-12-24', hl: ['Hoover Dam','Mather Point','Hopi Point 日落'], dow: '周四', tag: '平安夜', tz: 'MT', wx: 'gc', sun: 'gc',
       title: 'Las Vegas → Grand Canyon', zh: '拉斯维加斯 → 大峡谷南缘',
       km: 450, hours: '4.5 h',
       stay: { name: '住宿待定', town: 'Grand Canyon South Rim（大峡谷南缘）', q: 'Grand Canyon Village, AZ', status: '待订' },
@@ -135,7 +135,7 @@ const TRIP = {
 
     // ───────────────────────── 12/25
     {
-      date: '2026-12-25', dow: '周五', tag: '圣诞', tz: 'MT', wx: 'page', sun: 'gc',
+      date: '2026-12-25', hl: ['Grand Canyon 日出','Lower Antelope Canyon','Horseshoe Bend 日落'], dow: '周五', tag: '圣诞', tz: 'MT', wx: 'page', sun: 'gc',
       title: 'Grand Canyon → Page → Kanab', zh: '大峡谷 → 佩吉 → 卡纳布',
       km: 350, hours: '3.5 h',
       stay: { name: 'Kanab Airbnb', town: 'Kanab（卡纳布）', q: 'Kanab, UT', status: '已订 · 第 1 晚' },
@@ -185,7 +185,7 @@ const TRIP = {
 
     // ───────────────────────── 12/26
     {
-      date: '2026-12-26', dow: '周六', tz: 'MT', wx: 'bryce', sun: 'bryce',
+      date: '2026-12-26', hl: ['Bryce Canyon','Zion East','Coral Pink（可选）'], dow: '周六', tz: 'MT', wx: 'bryce', sun: 'bryce',
       title: 'Bryce Canyon + Zion East', zh: '布莱斯峡谷 + 锡安东段',
       km: 290, hours: '3 h 25 min',
       stay: { name: 'Kanab Airbnb', town: 'Kanab（卡纳布）', q: 'Kanab, UT', status: '已订 · 第 2 晚' },
@@ -227,7 +227,7 @@ const TRIP = {
 
     // ───────────────────────── 12/27
     {
-      date: '2026-12-27', dow: '周日', tz: 'MT', wx: 'zion', sun: 'zion',
+      date: '2026-12-27', hl: ['Zion 隧道晨光','I-15 回程','约 20:00 到家'], dow: '周日', tz: 'MT', wx: 'zion', sun: 'zion',
       title: 'Kanab → Zion → Bay Area', zh: '卡纳布 → 锡安 → 回家',
       km: 1175, hours: '11.5–12 h',
       stay: { name: '回家', town: 'Bay Area（湾区）', q: '', status: '' },

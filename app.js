@@ -137,9 +137,10 @@
     ['Bay Area', 37.354, -121.955, 't', -1], ['Las Vegas', 36.127, -115.166, 'tl', 0], ['Grand Canyon', 36.062, -112.108, 'b', 2],
     ['Page', 36.915, -111.456, 'r', -1], ['Kanab', 37.047, -112.526, 'l', 3], ['Bryce', 37.623, -112.166, 't', -1],
   ];
-  let zoom = false;
-  function drawMap(di) {
-    const el = $('map'), W = el.clientWidth || 350, H = el.clientHeight || 220, day = days[di];
+  let zoomed = false;
+  function drawMap(di, elId) {
+    const home = di < 0, zoom = !home && zoomed;
+    const el = $(elId || 'map'), W = el.clientWidth || 350, H = el.clientHeight || 220, day = home ? { route: [], items: [] } : days[di];
     const sights = day.items.filter(i => i.loc && i.lab);
     let pts = ALL;
     if (zoom) pts = day.route.concat(sights.map(s => s.loc));
@@ -159,12 +160,12 @@
     let h = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${zoom ? '当天路线图' : '总路线图，当天路段高亮'}">`;
     h += BORDERS.map(b => line(b, 'm-border')).join('');
     if (false) h += STATES.map(([n, la, lo]) => { const [x, y] = P([la, lo]); return `<text class="m-state" x="${x}" y="${y}" text-anchor="middle">${n}</text>`; }).join('');
-    days.forEach(d => { h += line(d.route, 'm-all'); });
+    days.forEach(d => { h += line(d.route, home ? 'm-day' : 'm-all'); });
     h += line(day.route, 'm-day');
     const start = day.route[0], end = day.route[day.route.length - 1];
     if (!zoom) {
       STOPS.forEach(([n, la, lo, pos]) => {
-        const on = [start, end].some(e => e && Math.abs(e[0] - la) < 0.02 && Math.abs(e[1] - lo) < 0.02) || (!day.route.length && n === 'Las Vegas') ||
+        const on = home || [start, end].some(e => e && Math.abs(e[0] - la) < 0.02 && Math.abs(e[1] - lo) < 0.02) || (!day.route.length && n === 'Las Vegas') ||
           sights.some(sg => Math.abs(sg.loc[0] - la) < 0.08 && Math.abs(sg.loc[1] - lo) < 0.08);
         const [x, y] = P([la, lo]);
         h += `<circle class="${on ? 'm-on' : 'm-stop'}" cx="${x}" cy="${y}" r="${on ? 5 : 3.5}"/>` + label(n, [la, lo], pos, on);
@@ -179,20 +180,51 @@
     }
     if (end) { const [x, y] = P(end); h += `<circle class="m-end" cx="${x}" cy="${y}" r="5"/>`; }
     el.innerHTML = h + '</svg>';
-    $('mapToggle').textContent = zoom ? '看全程' : '放大今天';
+    if (!home) $('mapToggle').textContent = zoom ? '看全程' : '放大今天';
   }
 
   // ── 渲染 ───────────────────────────────────────────
-  let cur = 0;
+  let cur = 0, view = 'home';
   const open = new Set();
   const nav = q => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q);
   const STATUS = { fixed: ['已定', ''], pick: ['候选', 'ghost'], todo: ['待订', 'ghost'] };
 
+  const hashOf = i => '#' + days[i].date.slice(5).replace('-', '');
+  function renderHome(now, ti) {
+    const total = days.reduce((a, x) => a + x.km, 0), c = total * TRIP.rateCadPerKm;
+    $('homeSub').textContent = '12/22 – 12/27 · Bay Area ⇄ Grand Canyon · Bryce · Zion';
+    drawMap(-1, 'homeMap');
+    $('homeStats').innerHTML =
+      `<div class="stat"><small>天数</small><strong>${days.length} 天</strong><em>5 晚 · 4 个州</em></div>` +
+      `<div class="stat"><small>全程</small><strong>${total.toLocaleString()} km</strong><em>约 32 h 车程</em></div>` +
+      `<div class="stat"><small>里程费</small><strong>CAD ${Math.round(c)}</strong><em>≈ USD ${Math.round(c * TRIP.usdPerCad)}</em></div>`;
+    $('cards').innerHTML = days.map((d, i) => {
+      const w = wx(d.wx, d.date);
+      return `<a class="dcard card${i === ti ? ' today' : ''}${ti === -2 || (ti >= 0 && i < ti) ? ' past' : ''}" href="${hashOf(i)}">` +
+        `<div class="d"><b>${+d.date.slice(8)}</b><span>${d.dow}</span>${i === ti ? '<span class="pill">今天</span>' : d.tag ? `<span class="pill ghost">${d.tag}</span>` : ''}</div>` +
+        `<div class="c"><h2>${esc(d.title)}</h2><span class="zh">${esc(d.zh)}</span>` +
+        `<p class="hl">${d.hl.map(esc).join('<i> · </i>')}</p>` +
+        `<div class="f"><span><b>${d.km ? d.km.toLocaleString() + ' km' : '不开长途'}</b>${d.km ? ' · ' + d.hours : ''}</span>` +
+        `<span>${TRIP.places[d.wx].name} <b>${w ? esc(w.main.text) + ' ' + temp(w.main) : '—'}</b></span>` +
+        `<span>住 <b>${esc(d.stay.q ? d.stay.town.split('（')[0] : d.stay.name)}</b></span></div></div>` +
+        `<span class="go" aria-hidden="true">›</span></a>`;
+    }).join('');
+    const at = WX.at ? new Date(WX.at) : null;
+    $('homeFoot').innerHTML = '点任意一天看详细安排。天气来源：NWS 为主，Open-Meteo 为辅，每次打开自动更新。' +
+      (at ? `上次更新 ${at.getMonth() + 1}/${at.getDate()} ${pad(at.getHours())}:${pad(at.getMinutes())}。` : '') + (navigator.onLine === false ? ' 当前离线，显示的是缓存。' : '');
+  }
+
   function render() {
     const now = new Date(), ti = todayIndex(now), day = days[cur];
+    $('home').hidden = view !== 'home'; $('dayView').hidden = view === 'home'; $('back').hidden = view === 'home';
+    if (view === 'home') {
+      const left0 = Math.ceil((dayStart(days[0]) - now) / 864e5);
+      $('eyebrow').textContent = ti === -1 ? `距出发 ${left0} 天` : ti === -2 ? '已结束' : `进行中 · DAY ${ti + 1} / ${days.length}`;
+      return renderHome(now, ti);
+    }
     const [, m, d] = day.date.split('-');
     const left = Math.ceil((dayStart(days[0]) - now) / 864e5);
-    $('eyebrow').textContent = ti === -1 ? `XMAS ROAD TRIP · 距出发 ${left} 天` : ti === -2 ? 'XMAS ROAD TRIP · 已结束' : `XMAS ROAD TRIP · 进行中`;
+    $('eyebrow').textContent = ti === -1 ? `距出发 ${left} 天` : ti === -2 ? '已结束' : '进行中';
     $('dayMeta').innerHTML = `<span>DAY ${cur + 1} / ${days.length}</span><span>${+m}/${+d} ${day.dow}</span>` + (day.tag ? `<span class="pill">${day.tag}</span>` : '') + (cur === ti ? '<span class="pill ghost">今天</span>' : '');
     $('dayTitle').textContent = day.title;
     $('daySub').textContent = `${day.zh} · ${TZNAME[day.tz]}（${day.tz}）`;
@@ -257,23 +289,25 @@
   }
 
   // ── 事件 ───────────────────────────────────────────
-  $('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; cur = +b.dataset.i; history.replaceState(null, '', '#' + days[cur].date.slice(5).replace('-', '')); render(); });
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; cur = +b.dataset.i; history.replaceState(null, '', hashOf(cur)); render(); });
+  $('back').addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', location.pathname + location.search); route(); });
+  window.addEventListener('popstate', () => route());
   $('timeline').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b || b.disabled) return; const id = b.dataset.id; open.has(id) ? open.delete(id) : open.add(id); b.parentElement.classList.toggle('open'); b.setAttribute('aria-expanded', open.has(id)); });
-  $('mapToggle').addEventListener('click', () => { zoom = !zoom; drawMap(cur); });
+  $('mapToggle').addEventListener('click', () => { zoomed = !zoomed; drawMap(cur); });
   $('themeBtn').addEventListener('click', () => {
     const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {}
     document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0B0B0D' : '#F5F4F0';
   });
-  window.addEventListener('resize', () => drawMap(cur));
+  window.addEventListener('resize', () => view === 'home' ? drawMap(-1, 'homeMap') : drawMap(cur));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (Date.now() - WX.at > 15 * 60e3) refreshWeather(); else render(); } });
 
-  window.addEventListener('hashchange', () => { const i = days.findIndex(d => d.date.slice(5).replace('-', '') === location.hash.slice(1)); if (i >= 0 && i !== cur) { cur = i; render(); } });
+  function route() { const i = days.findIndex((d, j) => hashOf(j) === location.hash); const v = i >= 0 ? 'day' : 'home'; const moved = v !== view; view = v; if (i >= 0) cur = i; render(); if (moved) scrollTo(0, 0); }
+  window.addEventListener('hashchange', route);
 
   // ── 启动 ───────────────────────────────────────────
-  const hash = location.hash.slice(1), hi = days.findIndex(d => d.date.slice(5).replace('-', '') === hash);
-  const ti0 = todayIndex(new Date());
-  cur = hi >= 0 ? hi : ti0 >= 0 ? ti0 : ti0 === -2 ? days.length - 1 : 0;
+  const hi = days.findIndex((d, j) => hashOf(j) === location.hash), ti0 = todayIndex(new Date());
+  cur = hi >= 0 ? hi : ti0 >= 0 ? ti0 : 0; view = hi >= 0 ? 'day' : 'home';
   document.querySelector('meta[name=theme-color]').content = document.documentElement.dataset.theme === 'dark' ? '#0B0B0D' : '#F5F4F0';
   render();
   refreshWeather();
