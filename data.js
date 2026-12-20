@@ -167,7 +167,7 @@ const TRIP = {
         { t: '11:30', type: 'drive', name: '出发去 Page', desc: 'AZ-64 → Cameron → US-89 北，约 2 小时。路上吃干粮。' },
         { t: '14:15', type: 'task', name: 'Dixie\'s 报到', loc: [36.903,-111.413], q: 'Dixie\'s Lower Antelope Canyon Tours',
           desc: 'Indian Route 222, Page。提前 30 分钟报到。官网写每周 7 天营业，但圣诞当天是否出团仍需电话确认：928-640-1761。' },
-        { t: '14:45', type: 'sight', name: 'Lower Antelope Canyon', zh: '下羚羊谷 · 14:45–15:45', status: 'todo', loc: [36.903,-111.413], lab: 'Antelope', la: 'r', wx: 'page', q: 'Dixie\'s Lower Antelope Canyon Tours',
+        { t: '14:45', type: 'sight', name: 'Lower Antelope Canyon', zh: '下羚羊谷 · 14:45–15:45', status: 'fixed', loc: [36.903,-111.413], lab: 'Antelope', la: 'r', wx: 'page', q: 'Dixie\'s Lower Antelope Canyon Tours',
           desc: '徒步团 1 小时，要下几段陡铁梯。',
           photo: '镜头向上仰拍岩壁的流线；找明暗交界处，橙色和紫色对比最强；手机用广角，关闪光灯；导游会指经典机位。',
           tips: '冬季没有光柱，但人少、色彩偏冷紫。不能带包和三脚架。' },
