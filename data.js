@@ -73,9 +73,9 @@ const TRIP = {
       route: [],
       items: [
         { t: '09:00', type: 'wake', name: '起床' },
-        { t: '10:30', type: 'sight', name: 'Battlefield Vegas', zh: '射击体验 · 可选', status: 'todo', loc: [36.136,-115.167], lab: 'Battlefield', q: 'Battlefield Vegas',
-          desc: '离 Wynn 约 2 km，9:30–18:00，套餐 $125 起，网上预订可免费悍马接送，护照可作证件。备选：Machine Gun Experience（约 2 km，入门套餐 $95，有接送）；Strip Gun Club（约 2.5 km，$120 起）；The Range 702（约 10 km，$89 起）。',
-          tips: '带护照。12/24 只开到 14:00，12/25 关门。' },
+        { t: '10:30', type: 'sight', name: 'Battlefield Vegas', zh: '射击体验 · 约 $410', status: 'todo', loc: [36.136,-115.167], lab: 'Battlefield', q: 'Battlefield Vegas',
+          desc: '离 Wynn 约 2 km，9:30–18:00，不用预约；网上订免费悍马接送（702-566-1000）。方案（官网价，12/20 查）：Black Ops 套餐 $200（AK-47、Colt M4、MP5K、Uzi 各 25 发）+ 单点 Barrett M107A1 你 3 发、她 2 发，每发 $35 共 $175 + 单点 Dragunov SVD 5 发 $35。两人合计约 $410，另加销售税和小费。价格含指导、子弹、护具和靶纸。',
+          tips: '带护照。两人不能共用一个弹匣，所以 Barrett 各买各的（5 发档 $165 只能一人打）。一个套餐两人分着打加 $20。SVD 最少买 5 发。到店买，网上买也要到店补税。加拿大持枪证没有查到优惠。12/24 只开到 14:00，12/25 关门。' },
         { t: '13:00', type: 'meal', meal: '午餐', name: 'Venetian 一带', zh: '吃少点', status: 'pick', q: 'Via Via Food Hall Venetian Las Vegas', desc: '候选：Via Via Food Hall（Venetian，柜台点餐，约 $15–25/人）；Grand Lux Cafe（Venetian，24 小时）。晚上是 Mott 32，中午别吃多。早餐可在 Wynn 的 Terrace Pointe Café（7:00–15:00，约 $35–50/人）。' },
         { t: '14:30', type: 'sight', name: 'Bellagio · Caesars · ARIA', zh: '逛赌场', loc: [36.113,-115.176], lab: 'Bellagio', wx: 'lv', q: 'Bellagio Conservatory & Botanical Gardens',
           desc: 'Bellagio Conservatory（温室花园）这段时间是圣诞布置，免费。',
