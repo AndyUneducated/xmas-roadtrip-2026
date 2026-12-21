@@ -336,7 +336,7 @@
             (iw.nws ? `NWS：${esc(iw.nws.text)} ${temp(iw.nws)}，降水 ${iw.nws.pop}%，风 ${iw.nws.wind} km/h<br>` : '') +
             (iw.om ? `Open-Meteo：${esc(iw.om.text)} ${temp(iw.om)}，降水 ${iw.om.pop}%，风 ${iw.om.wind} km/h` : '') +
             (!iw.nws && !iw.om ? `${esc(iw.main.text)} ${temp(iw.main)}（${iw.src}）` : '') + '</p>' : '') +
-          (it.q ? `<a class="btn" href="${nav(it.q)}" target="_blank" rel="noopener">导航到这里 →</a>` : '') + '</div>';
+          (it.q ? `<div class="acts"><a class="btn" href="${nav(it.q)}" target="_blank" rel="noopener">导航到这里 →</a><button type="button" class="btn copy" data-copy="${esc(it.q)}">复制地点名</button></div>` : '') + '</div>';
       }
       return `<div class="${cls}"><button class="row" data-id="${id}" ${has ? `aria-expanded="${open.has(id)}"` : 'disabled'}>` +
         `<span class="t">${it.t === '23:59' ? '24:00' : it.t}${tz ? `<i>${tz}</i>` : ''}</span>` +
@@ -367,7 +367,15 @@
   $('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; cur = +b.dataset.i; history.replaceState(null, '', hashOf(cur)); render(); });
   $('back').addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', location.pathname + location.search); route(); });
   window.addEventListener('popstate', () => route());
-  $('timeline').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b || b.disabled) return; const id = b.dataset.id; open.has(id) ? open.delete(id) : open.add(id); b.parentElement.classList.toggle('open'); b.setAttribute('aria-expanded', open.has(id)); });
+  $('timeline').addEventListener('click', e => {
+    const c = e.target.closest('.copy');
+    if (c) {
+      const txt = c.dataset.copy, done = () => { c.textContent = '已复制 ✓'; setTimeout(() => { c.textContent = '复制地点名'; }, 1500); };
+      const fallback = () => { const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (_) { c.textContent = txt; } ta.remove(); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
+      return;
+    }
+    const b = e.target.closest('.row'); if (!b || b.disabled) return; const id = b.dataset.id; open.has(id) ? open.delete(id) : open.add(id); b.parentElement.classList.toggle('open'); b.setAttribute('aria-expanded', open.has(id)); });
   $('cond').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; sel[cur] = b.dataset.k; render(); });
   $('mapToggle').addEventListener('click', () => { zoomed = !zoomed; drawMap(cur); });
   $('themeBtn').addEventListener('click', () => {
