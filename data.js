@@ -98,7 +98,7 @@ const TRIP = {
       date: '2026-12-24', hl: ['Hoover Dam','Mather Point','Hopi Point 日落'], dow: '周四', tag: '平安夜', tz: 'MT', wx: 'gc', sun: 'gc',
       title: 'Las Vegas → Grand Canyon', zh: '拉斯维加斯 → 大峡谷南缘',
       km: 450, hours: '4.5 h',
-      stay: { name: '住宿待定', town: 'Grand Canyon South Rim（大峡谷南缘）', q: 'Grand Canyon Village, AZ', status: '待订' },
+      stay: { name: 'Grand Canyon Plaza Hotel', town: 'Tusayan（图萨扬）', q: 'Grand Canyon Plaza Hotel, 406 Canyon Plaza Ln, Tusayan, AZ 86023', status: '已订 · 15:00 后入住 · 11:00 前退房' },
       notes: [
         '进 Arizona 后时间快 1 小时：下面带 MT 的时间都是亚利桑那时间。',
         '在 Tusayan 买好明天的干粮并加满油：明天 Grand Canyon 到 Page 约 215 km 基本没有吃饭的地方。',
@@ -129,7 +129,9 @@ const TRIP = {
           tips: '崖边风大，体感比气温低 5–8℃。' },
         { t: '18:15', type: 'meal', meal: '晚餐', name: 'El Tovar Dining Room', zh: '待订 · 订不到见说明', status: 'todo', q: 'El Tovar Dining Room',
           desc: '电话 928-638-2631 ext 6432，试试有没有取消的位子。订不到的候选（NPS 12/11 公布的常规时间，未写节日安排）：Bright Angel 的 Harvey House Café 11:00–20:00；Maswik Food Court 7:00–20:00；Maswik Pizza Pub 16:00–21:00。Arizona Steakhouse 冬季停业；Yavapai Dining Hall 12/21–24 只供应早餐；Tusayan 的 Foodie Club 每天营业。' },
-        { t: '22:00', type: 'sleep', name: '睡觉', desc: '明早 06:30 起床看日出。' },
+        { t: '19:45', type: 'drive', name: 'Grand Canyon Plaza Hotel', zh: '入住 · 已订', status: 'fixed', q: 'Grand Canyon Plaza Hotel, 406 Canyon Plaza Ln, Tusayan, AZ 86023',
+          desc: '406 Canyon Plaza Lane, Tusayan, AZ 86023，电话 928-638-2673。在公园南门外的 Tusayan，从崖边开回来约 15 分钟。Deluxe Room（2 张 double 床），免费停车。15:00 后入住，明天 11:00 前退房。' },
+        { t: '22:00', type: 'sleep', name: '睡觉', desc: '明早 06:30 起床看日出，到 Mather Point 约 15 分钟。' },
       ],
     },
 
