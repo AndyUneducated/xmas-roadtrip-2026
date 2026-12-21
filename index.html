@@ -68,7 +68,9 @@ document.documentElement.dataset.theme=t})();
     </div>
   </div>
 </div>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script>
+// 每分钟换一次版本号，避免浏览器把旧行程缓存 10 分钟。
+(function(){var v=Math.floor(Date.now()/60000);document.write('<script src="data.js?v='+v+'"><\/script><script src="app.js?v='+v+'"><\/script>');})();
+</script>
 </body>
 </html>
