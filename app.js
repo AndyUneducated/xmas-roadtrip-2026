@@ -336,7 +336,7 @@
             (iw.nws ? `NWS：${esc(iw.nws.text)} ${temp(iw.nws)}，降水 ${iw.nws.pop}%，风 ${iw.nws.wind} km/h<br>` : '') +
             (iw.om ? `Open-Meteo：${esc(iw.om.text)} ${temp(iw.om)}，降水 ${iw.om.pop}%，风 ${iw.om.wind} km/h` : '') +
             (!iw.nws && !iw.om ? `${esc(iw.main.text)} ${temp(iw.main)}（${iw.src}）` : '') + '</p>' : '') +
-          (it.q ? `<div class="acts"><a class="btn" href="${nav(it.q)}" target="_blank" rel="noopener">导航到这里 →</a><button type="button" class="btn copy" data-copy="${esc(it.q)}">复制地点名</button></div>` : '') + '</div>';
+          (it.q ? `<div class="acts"><a class="btn" href="${nav(it.to || it.q)}" target="_blank" rel="noopener">导航到这里 →</a><button type="button" class="btn copy" data-copy="${esc(it.q)}">复制地点名</button></div>` : '') + '</div>';
       }
       return `<div class="${cls}"><button class="row" data-id="${id}" ${has ? `aria-expanded="${open.has(id)}"` : 'disabled'}>` +
         `<span class="t">${it.t === '23:59' ? '24:00' : it.t}${tz ? `<i>${tz}</i>` : ''}</span>` +
